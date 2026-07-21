@@ -1,17 +1,28 @@
 # Oh My Work
 
-A containerised personal work management web application that aggregates work items from GitHub, GitLab, Azure DevOps, Microsoft Planner, Jira, Trello, Linear, Asana, Monday.com, Notion, ClickUp, and Shortcut alongside personal tasks and recurring operational checklists — all in a single unified view.
+A containerised personal work management web app. Aggregates work items from your integrations alongside personal tasks and recurring operational checklists into a single unified view.
+
+## v0.1 — What's included
+
+| Feature | Description |
+|---|---|
+| Personal tasks | Ad-hoc tasks, learning items, and 1:1 follow-ups with status tracking and labels |
+| Recurring checklists | Templates for daily, weekly, monthly, quarterly, and annual routines — auto-generated instances with completion tracking |
+| Azure DevOps | Work items assigned to you, synced via Personal Access Token |
+| Microsoft Planner | Tasks assigned to you across all accessible plans, synced via Personal Access Token |
+| Unified dashboard | Today view (tasks due today + active checklists) and All Work view (everything, filterable) |
+| Authentication | Email and password registration with JWT session management |
 
 ## Stack
 
 | Layer | Technology |
 |---|---|
 | Frontend | React 19, TypeScript, Vite, shadcn/ui |
-| Backend | FastAPI (Python 3.12), SQLAlchemy, Pydantic v2 |
+| Backend | FastAPI, Python 3.14, SQLAlchemy 2 (async), Pydantic v2 |
 | Database | PostgreSQL 16 |
-| Containerisation | Docker Compose |
+| Containers | Docker Compose / Podman |
 
-## Quick Start
+## Getting Started
 
 ```bash
 docker compose up
@@ -20,42 +31,25 @@ docker compose up
 Frontend: http://localhost:3000  
 Backend API docs: http://localhost:8000/docs
 
-## Project Structure
-
-```
-roadmap.md          Release plan (v0.1 → v2.0)
-docs/
-  design/             UX & UI design decisions, layout, colour scheme
-  architecture/       System design, DevSecOps pipeline, testing strategy
-  requirements/       PRD, functional, non-functional requirements, data model
-features/
-  F-001-integrations/
-  F-002-personal-tasks/
-  F-003-recurring-checklists/
-  F-004-unified-dashboard/
-  F-005-authentication/
-  F-006-settings/
-  F-007-write-back/
-AGENT_todo.md       Active agent tasks
-AGENT_done.md       Completed agent tasks
-Intent.md           Project vision and goals
-```
-
-## Features
-
-| ID | Feature |
-|---|---|
-| F-001 | Third-party integrations (GitHub, GitLab, Azure DevOps, Microsoft Planner, Jira, Trello, Linear, Asana, Monday.com, Notion, ClickUp, Shortcut) |
-| F-002 | Personal task management (ad-hoc, learning, 1:1 follow-ups) |
-| F-003 | Recurring checklists (daily / weekly / monthly / quarterly / annual) |
-| F-004 | Unified dashboard |
-| F-005 | Authentication & user management (email/password + Google/GitHub OAuth) |
-| F-006 | Settings & integration configuration |
-| F-007 | Work item write-back — comments, status, due date (Phase 2) |
-
 ## Roadmap
 
-- **Phase 1** — Personal use, single-user, self-hosted Docker Compose
-- **Phase 2** — Team use, multi-user, shared workspace
-- **Phase 3** — Public SaaS, multi-tenant
+| Version | Goal |
+|---|---|
+| **v0.1** | MVP — personal tasks, checklists, Azure DevOps + MS Planner *(current)* |
+| v0.2 | GitHub and Jira integrations |
+| v0.3 | Social OAuth (Google, GitHub, Microsoft / Entra ID) |
+| v0.4 | Trello, Linear, GitLab, Asana, Monday.com, ClickUp, Shortcut |
+| v0.5 | Notion |
+| v1.x | Team workspaces, multi-user, role-based access |
+| v2.x | Public SaaS |
+
+## Project
+
+```
+roadmap.md        Release plan (v0.1 → v2.0)
+docs/             Architecture, requirements, design
+features/         Feature definitions and user stories
+AGENT_todo.md     Active development tasks
+Intent.md         Project vision
+```
 
